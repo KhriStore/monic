@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hi Monic</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-bg">
+<div id="typewriter"></div>
+
+<!-- Kotak hadiah (disembunyikan dulu) -->
+<div id="gift" class="hidden">
+    <img src="gift.png" alt="Gift" onclick="openGift()">
+</div>
+
+<script>
+const messages = [
+    "hi monic",
+    "kenalin namaku khris",
+    "kita kenal udah almost 3 minggu",
+    "tapi rasa sayang aku ke kamu udh kayak 1 tahun hehe",
+    "im proud of you",
+    "makasih atas semua hal yang udah kamu lakuin ke aku",
+    "but today, aku mau jadiin hari ini spesial"
+];
+
+let index = 0;
+
+function typeMessage(msg, callback) {
+    let i = 0;
+    const speed = 80; // kecepatan ketik
+    const target = document.getElementById("typewriter");
+    target.innerHTML = "";
+    function typing() {
+        if (i < msg.length) {
+            target.innerHTML += msg.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        } else {
+            setTimeout(callback, 2000); // tunggu 2 detik sebelum lanjut
+        }
+    }
+    typing();
+}
+
+function showNextMessage() {
+    if (index < messages.length) {
+        typeMessage(messages[index], () => {
+            index++;
+            showNextMessage();
+        });
+    } else {
+        document.getElementById("gift").classList.remove("hidden");
+    }
+}
+
+function openGift() {
+    window.location.href = "ask.html";
+}
+
+document.addEventListener("DOMContentLoaded", showNextMessage);
+</script>
+</body>
+</html>

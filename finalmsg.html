@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>luvu</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #0a0f1c, #0a1e2f);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        overflow: hidden;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+    }
+    body.show {
+        opacity: 1;
+    }
+    .glow-text {
+        text-shadow: 0 0 5px #00c3ff, 0 0 10px #00c3ff, 0 0 20px #00c3ff;
+    }
+
+    .typewriter {
+        max-width: 80%;
+        font-size: 1.2rem;
+        line-height: 1.8;
+        text-align: center;
+        white-space: pre-wrap;
+        border-right: 2px solid #00c3ff;
+        animation: blink 0.8s infinite;
+        margin-bottom: 2rem;
+    }
+
+    @keyframes blink {
+        50% { border-color: transparent; }
+    }
+
+    button {
+        background-color: transparent;
+        border: 2px solid #00c3ff;
+        color: #00c3ff;
+        padding: 10px 20px;
+        font-size: 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #00c3ff;
+        color: #000;
+        box-shadow: 0 0 15px #00c3ff;
+    }
+</style>
+</head>
+<body>
+    <div id="message" class="typewriter glow-text"></div>
+    <button id="nextBtn" style="display:none;" onclick="window.location.href='flower.html'">Welcome to the era of your happiness, my queen</button>
+    <audio id="bg-music" src="lagu.mp3" autoplay loop></audio>
+
+<script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => {
+            document.body.classList.add("show");
+        }, 1000); // jeda 2 detik
+    });
+
+    const audio = document.getElementById('bg-music');
+
+    // Untuk jaga-jaga kalau autoplay diblokir
+    document.addEventListener('DOMContentLoaded', () => {
+        audio.play().catch(() => {
+            // Kalau gagal autoplay, play saat user klik layar
+            document.body.addEventListener('click', () => {
+                audio.play();
+            }, { once: true });
+        });
+    });
+
+    const text = "Dari awal kita ketemu di game gajelas itu, aku udah feeling kalo kamu orangnya bisaaa banget bikin aku happy. cara kamu ngomong sama aku, cara kamu cerita ke aku, dan cara kamu bisa care sama aku waktu itu bener bener bikin aku ngerasa dicintain lagi. entah kamu sadar atau engga, kamu udah bikin aku ngerasa dicintain. bahkan kamu bisa tenangin aku cuma dari kata kata kamu ajaa. dan mulai hari ini, kamu milih dan yakin buat komitmen bareng sama aku. aku janji gak akan kecewain kamu, gak akan buat trauma kamu keulang lagi. semoga kedepannya kita bisa bareng terus dan selalu dikasih jalan buat selalu bareng. i love you 3000💙";
+    let i = 0;
+    const speed = 70;
+    const msgEl = document.getElementById("message");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function typeWriter() {
+        if (i < text.length) {
+            msgEl.textContent += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+        } else {
+            msgEl.style.borderRight = "none";
+            nextBtn.style.display = "inline-block";
+        }
+    }
+
+    window.onload = typeWriter;
+</script>
+</body>
+</html>
